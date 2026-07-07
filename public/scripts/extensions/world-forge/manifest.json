@@ -4,11 +4,13 @@
   "requires": [],
   "optional": [],
   "js": "index.js",
+  "css": "style.css",
   "author": "Megarazy (Douglas)",
   "version": "1.0.0",
   "homePage": "https://github.com/MegaRazy/world-forge-suite",
   "description": "Todos os módulos do ecossistema World-Forge em uma extensão standalone: Scene Tracker com calendário, NPC Tracker com memória e compressão, Dice Oracle com sistema de rolls, filtro LLM do WorldInfo e contratos sincronizados. Baseado no fork AndreiNicu/SillyTavern.",
   "auto_update": false,
+  "generate_interceptor": "WorldForgeInterceptor",
   "i18n": {
     "pt-br": "i18n/pt-br.json"
   },
