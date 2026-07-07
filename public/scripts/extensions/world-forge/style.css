@@ -1,0 +1,489 @@
+/**
+ * World Forge Suite — Stylesheet
+ * Design moderno, alinhado com o SillyTavern dark theme.
+ * Douglas: qualidade visual é obrigatória.
+ */
+
+/* ============================================ */
+/* Base Layout do Card                            */
+/* ============================================ */
+
+#world-forge-suite-container {
+    padding: 12px 16px 20px;
+    background: transparent;
+    color: var(--smart-message-primary-text-color, #e0e0e0);
+    font-family: var(--font-family, 'Segoe UI', system-ui, sans-serif);
+    font-size: 0.9em;
+    line-height: 1.5;
+    box-sizing: border-box;
+}
+
+#world-forge-suite-container *,
+#world-forge-suite-container *::before,
+#world-forge-suite-container *::after {
+    box-sizing: inherit;
+}
+
+/* ============================================ */
+/* Header                                        */
+/* ============================================ */
+
+.wf-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 16px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color, #444);
+}
+
+.wf-header h3 {
+    margin: 0;
+    font-size: 1.25em;
+    font-weight: 700;
+    color: var(--smart-message-primary-text-color, #e0e0e0);
+    letter-spacing: -0.01em;
+}
+
+.wf-version {
+    margin: 0;
+    font-size: 0.75em;
+    color: var(--smart-message-secondary-text-color, #aaa);
+    font-style: italic;
+}
+
+/* ============================================ */
+/* Grid de Módulos                               */
+/* ============================================ */
+
+.wf-modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+}
+
+/* ============================================ */
+/* Card de Módulo                                */
+/* ============================================ */
+
+.wf-module-card {
+    background: var(--background-primary, #1e1e1e);
+    border: 1px solid var(--border-color, #333);
+    border-radius: 10px;
+    padding: 12px 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.wf-module-card:hover {
+    border-color: var(--smart-message-link-color, #6cb6ff);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.wf-module-card[data-module="sceneTracker"] { border-top: 3px solid #42a5f5; }
+.wf-module-card[data-module="npcTracker"]  { border-top: 3px solid #ab47bc; }
+.wf-module-card[data-module="diceOracle"]  { border-top: 3px solid #ef6c00; }
+.wf-module-card[data-module="wiFilter"]    { border-top: 3px solid #66bb6a; }
+.wf-module-card[data-module="contracts"]   { border-top: 3px solid #ef5350; }
+
+/* ============================================ */
+/* Header do Card                               */
+/* ============================================ */
+
+.wf-module-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.wf-module-icon {
+    font-size: 1.3em;
+    line-height: 1;
+}
+
+.wf-module-title {
+    flex: 1;
+    font-weight: 600;
+    font-size: 0.95em;
+    color: var(--smart-message-primary-text-color, #e0e0e0);
+}
+
+/* ============================================ */
+/* Toggle Switch                                 */
+/* ============================================ */
+
+.wf-switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.wf-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.wf-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--border-color, #555);
+    border-radius: 24px;
+    transition: background 0.25s ease;
+}
+
+.wf-slider::before {
+    content: '';
+    position: absolute;
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.25s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.wf-switch input:checked + .wf-slider {
+    background: #4caf50;
+}
+
+.wf-switch input:checked + .wf-slider::before {
+    transform: translateX(20px);
+}
+
+.wf-switch input:disabled + .wf-slider {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ============================================ */
+/* Conteúdo do Card                             */
+/* ============================================ */
+
+.wf-module-content {
+    margin-top: 2px;
+    font-size: 0.85em;
+}
+
+.wf-module-content[style*="display: none"] {
+    display: none !important;
+}
+
+.wf-option {
+    margin: 6px 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.wf-option label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.wf-option input[type="checkbox"] {
+    accent-color: #4caf50;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.wf-option input[type="number"] {
+    width: 80px;
+    padding: 3px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color, #555);
+    background: var(--background-secondary, #252525);
+    color: var(--smart-message-primary-text-color, #e0e0e0);
+    font-size: 0.9em;
+}
+
+.wf-description {
+    color: var(--smart-message-secondary-text-color, #aaa);
+    font-size: 0.8em;
+    margin: 4px 0 8px;
+}
+
+/* ============================================ */
+/* Botões                                       */
+/* ============================================ */
+
+.wf-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.wf-btn {
+    padding: 6px 12px;
+    border: 1px solid var(--border-color, #555);
+    border-radius: 6px;
+    background: var(--background-secondary, #2a2a2a);
+    color: var(--smart-message-primary-text-color, #e0e0e0);
+    font-size: 0.83em;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    user-select: none;
+}
+
+.wf-btn:hover {
+    background: var(--interactable-bg-hover, #3a3a3a);
+    border-color: var(--smart-message-link-color, #6cb6ff);
+}
+
+.wf-btn:active {
+    transform: scale(0.97);
+}
+
+.wf-btn-small {
+    padding: 4px 10px;
+    font-size: 0.78em;
+}
+
+.wf-btn-primary {
+    background: #2e7d32;
+    border-color: #2e7d32;
+    color: #fff;
+    font-weight: 600;
+}
+
+.wf-btn-primary:hover {
+    background: #1b5e20;
+    border-color: #1b5e20;
+}
+
+.wf-btn-danger {
+    background: #c62828;
+    border-color: #c62828;
+    color: #fff;
+}
+
+.wf-btn-danger:hover {
+    background: #8e0000;
+    border-color: #8e0000;
+}
+
+/* ============================================ */
+/* Status Badge                                 */
+/* ============================================ */
+
+.wf-status {
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid var(--border-color, #333);
+}
+
+.wf-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 0.73em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.wf-badge.active {
+    background: #1b5e20;
+    color: #a5d6a7;
+}
+
+.wf-badge.inactive {
+    background: #424242;
+    color: #bdbdbd;
+}
+
+.wf-badge.warning {
+    background: #e65100;
+    color: #ffe0b2;
+}
+
+.wf-badge.info {
+    background: #1565c0;
+    color: #bbdefb;
+}
+
+/* ============================================ */
+/* Dice Oracle Específico                       */
+/* ============================================ */
+
+.wf-dice-area {
+    margin-top: 8px;
+}
+
+.wf-dice-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 30px;
+}
+
+.wf-dice-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: var(--background-secondary, #2a2a2a);
+    border: 1px solid var(--border-color, #555);
+    font-size: 0.82em;
+    font-weight: 500;
+    transition: border-color 0.15s;
+}
+
+.wf-dice-chip.wf-dice-kept {
+    border-color: #ffb300;
+    background: #3e2723;
+}
+
+.wf-dice-chip.wf-dice-critical {
+    border-color: #ff1744;
+    background: #4a0000;
+    animation: wf-pulse 0.6s ease-in-out;
+}
+
+.wf-dice-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 0.85em;
+    padding: 0 2px;
+    color: var(--smart-message-secondary-text-color, #aaa);
+    transition: color 0.15s;
+    line-height: 1;
+}
+
+.wf-dice-btn:hover {
+    color: #fff;
+}
+
+.wf-dice-keep:hover { color: #ffb300; }
+.wf-dice-reroll:hover { color: #42a5f5; }
+.wf-dice-remove:hover { color: #ef5350; }
+
+.wf-dice-preview {
+    margin-top: 6px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: var(--background-secondary, #252525);
+    border: 1px solid var(--border-color, #444);
+    font-size: 0.8em;
+    font-style: italic;
+    min-height: 30px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: var(--smart-message-secondary-text-color, #ccc);
+}
+
+@keyframes wf-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+
+/* ============================================ */
+/* NPC List (ao escanear)                        */
+/* ============================================ */
+
+.wf-npc-list {
+    max-height: 160px;
+    overflow-y: auto;
+    margin-top: 8px;
+    border: 1px solid var(--border-color, #333);
+    border-radius: 6px;
+    padding: 4px;
+}
+
+.wf-npc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 8px;
+    border-radius: 4px;
+    font-size: 0.82em;
+    cursor: default;
+}
+
+.wf-npc-item:hover {
+    background: var(--interactable-bg-hover, #333);
+}
+
+/* ============================================ */
+/* Toast                                        */
+/* ============================================ */
+
+.wf-toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 999999;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.wf-toast {
+    background: #2b2b2b;
+    color: #eee;
+    padding: 10px 16px;
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85em;
+    pointer-events: auto;
+    transition: all 0.3s ease;
+    max-width: 380px;
+    border-left: 4px solid #555;
+}
+
+.wf-toast-success { border-left-color: #4caf50; }
+.wf-toast-error { border-left-color: #f44336; }
+.wf-toast-warning { border-left-color: #ff9800; }
+.wf-toast-info { border-left-color: #2196f3; }
+
+.wf-toast-icon {
+    font-weight: bold;
+    font-size: 1em;
+    flex-shrink: 0;
+}
+
+.wf-toast-message {
+    flex: 1;
+}
+
+/* ============================================ */
+/* Scrollbars finas                             */
+/* ============================================ */
+
+#world-forge-suite-container ::-webkit-scrollbar { width: 5px; height: 5px; }
+#world-forge-suite-container ::-webkit-scrollbar-track { background: transparent; }
+#world-forge-suite-container ::-webkit-scrollbar-thumb {
+    background: var(--border-color, #555);
+    border-radius: 3px;
+}
+
+/* ============================================ */
+/* Responsivo                                   */
+/* ============================================ */
+
+@media (max-width: 600px) {
+    .wf-modules-grid {
+        grid-template-columns: 1fr;
+    }
+    .wf-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
